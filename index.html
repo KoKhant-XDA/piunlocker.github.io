@@ -7,31 +7,38 @@
   <style>
     body {
       margin: 0;
-      background: #f5f7fb;
+      background: #ffffff;
       font-family: monospace;
-      color: #222;
       overflow: hidden;
     }
 
+    /* Center loader */
     #loader {
-      padding: 25px;
-      white-space: pre-line;
-      font-size: 15px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
     }
 
-    .line {
-      opacity: 0;
-      animation: fadeIn 0.5s forwards;
+    /* Black spinning loader */
+    .spinner {
+      width: 45px;
+      height: 45px;
+      border: 4px solid #ddd;
+      border-top: 4px solid #000;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
     }
 
-    @keyframes fadeIn {
-      to { opacity: 1; }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
-
-    /* Soft modern colors */
-    .green { color: #22c55e; }
-    .blue { color: #3b82f6; }
-    .orange { color: #f59e0b; }
 
     iframe {
       width: 100%;
@@ -39,74 +46,18 @@
       border: none;
       display: none;
     }
-
-    /* Simple top loader bar */
-    #topbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 4px;
-      width: 0%;
-      background: linear-gradient(90deg, #3b82f6, #22c55e, #f59e0b);
-      transition: width 5s linear;
-    }
   </style>
 </head>
 
 <body>
 
-<div id="topbar"></div>
-<div id="loader"></div>
+<div id="loader">
+  <div class="spinner"></div>
+</div>
 
 <iframe id="siteFrame" src="https://piunlocker.com/"></iframe>
 
 <script>
-  const lines = [
-    { text: "[BOOT] Starting PiUnlocker system...", class: "blue" },
-    { text: "[OK] Loading modules...", class: "green" },
-    { text: "[OK] Connecting server...", class: "green" },
-    { text: "[SCAN] Checking environment...", class: "orange" },
-    { text: "[OK] Preparing interface...", class: "green" },
-    { text: "[WAIT] Finalizing setup...", class: "orange" },
-    { text: "[SUCCESS] Ready ✔", class: "blue" }
-  ];
-
-  const loader = document.getElementById("loader");
-  const topbar = document.getElementById("topbar");
-
-  let i = 0;
-
-  function typeLine() {
-    if (i < lines.length) {
-      const div = document.createElement("div");
-      div.className = "line " + lines[i].class;
-      loader.appendChild(div);
-
-      let text = lines[i].text;
-      let j = 0;
-
-      function typeChar() {
-        if (j < text.length) {
-          div.innerHTML += text.charAt(j);
-          j++;
-          setTimeout(typeChar, 15);
-        }
-      }
-
-      typeChar();
-      i++;
-      setTimeout(typeLine, 500);
-    }
-  }
-
-  typeLine();
-
-  // Start progress bar
-  setTimeout(() => {
-    topbar.style.width = "100%";
-  }, 100);
-
-  // Switch to site after 5 sec
   setTimeout(() => {
     document.getElementById("loader").style.display = "none";
     document.getElementById("siteFrame").style.display = "block";
